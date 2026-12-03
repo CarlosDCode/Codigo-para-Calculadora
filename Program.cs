@@ -1,31 +1,51 @@
-﻿Console.WriteLine("Carlos escolha entre pedra, papel e tesoura:" );
+﻿using Microsoft.Extensions.Options;
+double n1, n2, total = 0;
+string operacao;
 
-string escolhacarlos = Console.ReadLine();
+Console.WriteLine("Calculadora");
 
-Console.WriteLine("Pedro escolha entre pedra, papel e tesoura: " );
+Console.WriteLine("insira o primeiro numero: ");
+n1 = double.Parse(Console.ReadLine());
 
-string escolhapedro = Console.ReadLine();
+Console.WriteLine("Insira o segundo numero: ");
+n2 = double.Parse(Console.ReadLine());
 
-if ((escolhacarlos != "pedra" && escolhacarlos != "tesoura" && escolhacarlos != "papel") ||
-(escolhapedro!= "pedra" && escolhapedro != "tesoura" && escolhapedro != "papel"))
 
-{
-Console.WriteLine("Escolha invalida");
+
+Console.WriteLine("Qual operação deseja usar? + - * ou /" );
+operacao = Console.ReadLine();
+
+if (operacao == "+")
+{ 
+    total = (n1 + n2);
 }
 
-else if (escolhacarlos == escolhapedro)
+else if (operacao == "-")
 {
-Console.WriteLine("Empate");
+    total = (n1 - n2);
 }
 
-else if ((escolhacarlos == "pedra" && escolhapedro == "tesoura") ||
-(escolhacarlos == "tesoura" && escolhapedro == "papel") ||
-(escolhacarlos == "papel" && escolhapedro == "pedra"))
+else if (operacao == "*")
 {
-Console.WriteLine("Vitoria de carlos");
+    total = (n1 * n2);
 }
+
+else if (operacao == "/")
+    if (n2 == 0)
+        {
+        Console.WriteLine(n1);
+        return;
+        }
+            else
+            {
+            total = (n1 / n2);
+            }
+
 
 else
 {
-Console.WriteLine("Vitoria de Pedro");
+    Console.WriteLine("Invalido");
+    return;
 }
+
+Console.Write("resultado é: " + total);
