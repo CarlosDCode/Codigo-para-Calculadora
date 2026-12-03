@@ -33,7 +33,7 @@ else if (operacao == "*")
 else if (operacao == "/")
     if (n2 == 0)
         {
-        Console.WriteLine(n1);
+        Console.WriteLine("todo divisor de 0 é ele mesmo logo o resultado é" + n1);
         return;
         }
             else
